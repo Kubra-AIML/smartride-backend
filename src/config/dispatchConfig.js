@@ -14,11 +14,11 @@ const dispatchConfig = {
   peakWindows: [
     {
       name: 'morning_peak',
-      label: 'Morning Peak (9:00-10:00 AM)',
-      startHour: 9,
-      startMinute: 0,
+      label: 'Morning Peak (8:45-10:30 AM)',
+      startHour: 8,
+      startMinute: 45,
       endHour: 10,
-      endMinute: 0
+      endMinute: 30
     },
     {
       name: 'lunch_window',
