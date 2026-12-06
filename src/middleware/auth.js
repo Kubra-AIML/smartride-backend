@@ -24,7 +24,7 @@ async function authenticate(req, _res, next) {
 
       const { data: profile, error: profileError } = await supabaseAdmin
         .from('profiles')
-        .select('id, name, role, is_available')
+        .select('id, name, role, is_available, default_pickup_stop')
         .eq('id', authData.user.id)
         .single();
 
@@ -49,7 +49,7 @@ async function authenticate(req, _res, next) {
       if (demoUserId) {
         const { data: profile, error } = await supabaseAdmin
           .from('profiles')
-          .select('id, name, role, is_available')
+          .select('id, name, role, is_available, default_pickup_stop')
           .eq('id', demoUserId)
           .single();
 
@@ -64,7 +64,7 @@ async function authenticate(req, _res, next) {
       if (demoRole && ['student', 'driver', 'admin'].includes(demoRole)) {
         const { data: profiles, error } = await supabaseAdmin
           .from('profiles')
-          .select('id, name, role, is_available')
+          .select('id, name, role, is_available, default_pickup_stop')
           .eq('role', demoRole)
           .limit(1);
 

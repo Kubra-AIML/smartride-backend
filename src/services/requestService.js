@@ -37,16 +37,32 @@ async function resolveStop({ stopId, stopName }) {
 
 /**
  * Student check-in: creates a waiting pickup request while preventing duplicate active requests.
+ * Stores `today_pickup_stop` on the daily check-in record, falling back to `default_pickup_stop`
+ * on the student's profile if no stop is explicitly provided.
  */
-async function createPickupRequest({ studentId, stopId, stopName }) {
+async function createPickupRequest({ studentId, stopId, stopName, todayPickupStop }) {
   const supabase = getSupabaseAdmin();
-  const stop = await resolveStop({ stopId, stopName });
+
+  let requestedStopName = todayPickupStop || stopName;
+  if (!stopId && !requestedStopName) {
+    const profile = unwrap(
+      await supabase
+        .from('profiles')
+        .select('default_pickup_stop')
+        .eq('id', studentId)
+        .single(),
+      'Failed to load student profile'
+    );
+    requestedStopName = profile?.default_pickup_stop || null;
+  }
+
+  const stop = await resolveStop({ stopId, stopName: requestedStopName });
 
   // Prevent unintended duplicate active requests for the same student
   const existingActive = unwrap(
     await supabase
       .from('pickup_requests')
-      .select('id, stop_id, status, created_at')
+      .select('id, stop_id, today_pickup_stop, status, created_at')
       .eq('student_id', studentId)
       .in('status', ['waiting', 'assigned', 'boarded'])
       .limit(1),
@@ -68,6 +84,7 @@ async function createPickupRequest({ studentId, stopId, stopName }) {
       .insert({
         student_id: studentId,
         stop_id: stop.id,
+        today_pickup_stop: stop.stop_name,
         status: 'waiting'
       })
       .select('*, stops(id, stop_name, latitude, longitude)')
@@ -76,6 +93,24 @@ async function createPickupRequest({ studentId, stopId, stopName }) {
   );
 
   return created;
+}
+
+/**
+ * Updates the student's saved `default_pickup_stop` in their profile.
+ */
+async function updateStudentDefaultStop({ studentId, defaultPickupStop }) {
+  const stop = await resolveStop({ stopName: defaultPickupStop });
+  const supabase = getSupabaseAdmin();
+
+  return unwrap(
+    await supabase
+      .from('profiles')
+      .update({ default_pickup_stop: stop.stop_name })
+      .eq('id', studentId)
+      .select('id, name, role, default_pickup_stop')
+      .single(),
+    'Failed to update default_pickup_stop'
+  );
 }
 
 /**
@@ -140,6 +175,7 @@ async function getStudentRequests(studentId) {
 module.exports = {
   resolveStop,
   createPickupRequest,
+  updateStudentDefaultStop,
   cancelPickupRequest,
   getStudentRequests
 };

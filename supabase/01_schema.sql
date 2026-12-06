@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('student', 'driver', 'admin')),
+  default_pickup_stop TEXT CHECK (default_pickup_stop IN ('Bus Stand', 'Park Stop')),
   is_available BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS public.pickup_requests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   stop_id UUID NOT NULL REFERENCES public.stops(id) ON DELETE RESTRICT,
+  today_pickup_stop TEXT NOT NULL CHECK (today_pickup_stop IN ('Bus Stand', 'Park Stop')),
   trip_id UUID REFERENCES public.trips(id) ON DELETE SET NULL,
   status TEXT NOT NULL DEFAULT 'waiting'
     CHECK (status IN ('waiting', 'assigned', 'boarded', 'completed', 'cancelled')),

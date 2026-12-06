@@ -17,16 +17,40 @@ router.get(
   })
 );
 
-// POST /api/requests - Student check-in at Bus Stand or Park Stop
+// GET /api/requests/default-stop - Student's saved default_pickup_stop
+router.get(
+  '/default-stop',
+  requireRole('student', 'admin'),
+  asyncHandler(async (req, res) => {
+    res.json({ default_pickup_stop: req.user.default_pickup_stop || null });
+  })
+);
+
+// PATCH /api/requests/default-stop - Save default_pickup_stop on student profile
+router.patch(
+  '/default-stop',
+  requireRole('student'),
+  asyncHandler(async (req, res) => {
+    const defaultPickupStop = req.body.default_pickup_stop ?? req.body.defaultPickupStop;
+    const profile = await requestService.updateStudentDefaultStop({
+      studentId: req.user.id,
+      defaultPickupStop
+    });
+    res.json({ profile });
+  })
+);
+
+// POST /api/requests - Student check-in at Bus Stand or Park Stop (stores today_pickup_stop)
 router.post(
   '/',
   requireRole('student'),
   asyncHandler(async (req, res) => {
-    const { stopId, stopName } = req.body;
+    const { stopId, stopName, todayPickupStop, today_pickup_stop } = req.body;
     const request = await requestService.createPickupRequest({
       studentId: req.user.id,
       stopId,
-      stopName
+      stopName,
+      todayPickupStop: today_pickup_stop ?? todayPickupStop
     });
     res.status(201).json({ request });
   })
