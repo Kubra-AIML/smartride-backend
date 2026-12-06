@@ -39,7 +39,7 @@ test('1. One or two check-ins start batching with no unnecessary immediate dispa
   const result = evaluateDispatch({
     stopDemands: [
       { stopId: 's1', stopName: 'Bus Stand', waitingCount: 2, oldestWaitMinutes: 2 },
-      { stopId: 's2', stopName: 'Park Stop', waitingCount: 0, oldestWaitMinutes: 0 }
+      { stopId: 's2', stopName: 'Court Stop', waitingCount: 0, oldestWaitMinutes: 0 }
     ],
     buses: sampleBuses,
     drivers: sampleDrivers,
@@ -56,7 +56,7 @@ test('2. Demand reaching threshold recommends smallest suitable bus when bus and
   const result = evaluateDispatch({
     stopDemands: [
       { stopId: 's1', stopName: 'Bus Stand', waitingCount: 10, oldestWaitMinutes: 4 },
-      { stopId: 's2', stopName: 'Park Stop', waitingCount: 1, oldestWaitMinutes: 1 }
+      { stopId: 's2', stopName: 'Court Stop', waitingCount: 1, oldestWaitMinutes: 1 }
     ],
     buses: sampleBuses,
     drivers: sampleDrivers,
@@ -114,7 +114,7 @@ test('4. Demand exceeding one bus capacity splits across another bus without ove
 test('5. No bus or driver available reports unavailability and does not claim dispatch', () => {
   const result = evaluateDispatch({
     stopDemands: [
-      { stopId: 's1', stopName: 'Park Stop', waitingCount: 12, oldestWaitMinutes: 6 }
+      { stopId: 's1', stopName: 'Court Stop', waitingCount: 12, oldestWaitMinutes: 6 }
     ],
     buses: [{ id: 'b1', bus_number: 'BUS-01', capacity: 20, status: 'on_trip' }],
     drivers: sampleDrivers,
@@ -131,7 +131,7 @@ test('5. No bus or driver available reports unavailability and does not claim di
 test('6. Peak-hour window lowers threshold and triggers faster dispatch', () => {
   const result = evaluateDispatch({
     stopDemands: [
-      { stopId: 's2', stopName: 'Park Stop', waitingCount: 5, oldestWaitMinutes: 2 }
+      { stopId: 's2', stopName: 'Court Stop', waitingCount: 5, oldestWaitMinutes: 2 }
     ],
     buses: sampleBuses,
     drivers: sampleDrivers,

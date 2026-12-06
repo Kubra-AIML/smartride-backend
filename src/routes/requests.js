@@ -40,7 +40,7 @@ router.patch(
   })
 );
 
-// POST /api/requests - Student check-in at Bus Stand or Park Stop (stores today_pickup_stop)
+// POST /api/requests - Student check-in at Bus Stand or Court Stop (stores today_pickup_stop)
 router.post(
   '/',
   requireRole('student'),

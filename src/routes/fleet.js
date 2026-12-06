@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.use(authenticate);
 
-// GET /api/fleet/stops - Configured pickup stops (Bus Stand & Park Stop)
+// GET /api/fleet/stops - Configured pickup stops (Bus Stand & Court Stop)
 router.get(
   '/stops',
   asyncHandler(async (_req, res) => {

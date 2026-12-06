@@ -19,7 +19,7 @@ function evaluateDispatch({
     ? config.peakDemandThreshold
     : config.normalDemandThreshold;
 
-  // 1. Evaluate each stop independently (never merge Bus Stand & Park Stop counts)
+  // 1. Evaluate each stop independently (never merge Bus Stand & Court Stop counts)
   const stopEvaluations = stopDemands.map((stop) => {
     const waitingCount = Number(stop.waitingCount || 0);
     const oldestWaitMinutes =

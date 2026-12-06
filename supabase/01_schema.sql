@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('student', 'driver', 'admin')),
-  default_pickup_stop TEXT CHECK (default_pickup_stop IN ('Bus Stand', 'Park Stop')),
+  default_pickup_stop TEXT CHECK (default_pickup_stop IN ('Bus Stand', 'Court Stop')),
   is_available BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS public.buses (
 
 CREATE INDEX IF NOT EXISTS idx_buses_status ON public.buses(status);
 
--- 3. stops: Configured pickup points (Bus Stand and Park Stop)
+-- 3. stops: Configured pickup points (Bus Stand and Court Stop)
 CREATE TABLE IF NOT EXISTS public.stops (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   stop_name TEXT NOT NULL UNIQUE,
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS public.pickup_requests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   stop_id UUID NOT NULL REFERENCES public.stops(id) ON DELETE RESTRICT,
-  today_pickup_stop TEXT NOT NULL CHECK (today_pickup_stop IN ('Bus Stand', 'Park Stop')),
+  today_pickup_stop TEXT NOT NULL CHECK (today_pickup_stop IN ('Bus Stand', 'Court Stop')),
   trip_id UUID REFERENCES public.trips(id) ON DELETE SET NULL,
   status TEXT NOT NULL DEFAULT 'waiting'
     CHECK (status IN ('waiting', 'assigned', 'boarded', 'completed', 'cancelled')),

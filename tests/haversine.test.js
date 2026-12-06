@@ -11,7 +11,7 @@ test('haversineDistanceKm returns 0 for identical coordinates', () => {
   assert.equal(distance, 0);
 });
 
-test('haversineDistanceKm computes realistic distance between Bus Stand and Park Stop', () => {
+test('haversineDistanceKm computes realistic distance between Bus Stand and Court Stop', () => {
   const distance = haversineDistanceKm(12.9716, 77.5946, 12.9852, 77.6054);
   assert.ok(distance > 1.5 && distance < 2.5, `Expected ~1.9 km, got ${distance}`);
 });

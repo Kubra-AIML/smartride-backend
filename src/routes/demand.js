@@ -5,7 +5,7 @@ const demandService = require('../services/demandService');
 
 const router = express.Router();
 
-// GET /api/demand - Live waiting counts separately for Bus Stand and Park Stop
+// GET /api/demand - Live waiting counts separately for Bus Stand and Court Stop
 router.get(
   '/',
   authenticate,

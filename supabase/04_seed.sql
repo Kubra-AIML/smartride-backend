@@ -2,11 +2,11 @@
 -- Run 04_seed.sql after 03_functions.sql.
 -- Demo users (students, drivers, admin) are created via `npm run seed:users`.
 
--- 1. Insert the two configured pickup stops (Bus Stand and Park Stop)
+-- 1. Insert the two configured pickup stops (Bus Stand and Court Stop)
 INSERT INTO public.stops (stop_name, latitude, longitude)
 VALUES
   ('Bus Stand', 12.971600, 77.594600),
-  ('Park Stop', 12.985200, 77.605400)
+  ('Court Stop', 12.985200, 77.605400)
 ON CONFLICT (stop_name) DO UPDATE
 SET latitude = EXCLUDED.latitude,
     longitude = EXCLUDED.longitude;

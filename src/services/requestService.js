@@ -3,7 +3,7 @@ const { unwrap } = require('../utils/db');
 const HttpError = require('../utils/httpError');
 
 /**
- * Resolves a stop by ID or stop_name ('Bus Stand' / 'Park Stop').
+ * Resolves a stop by ID or stop_name ('Bus Stand' / 'Court Stop').
  */
 async function resolveStop({ stopId, stopName }) {
   const supabase = getSupabaseAdmin();

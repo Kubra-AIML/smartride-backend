@@ -3,7 +3,7 @@ const { unwrap } = require('../utils/db');
 const { minutesSince } = require('../utils/time');
 
 /**
- * Returns active waiting demand separately for Bus Stand and Park Stop.
+ * Returns active waiting demand separately for Bus Stand and Court Stop.
  * Cancelled, assigned, boarded, and completed requests are excluded from waiting counts.
  */
 async function getWaitingDemandByStop(now = new Date()) {
